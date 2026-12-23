@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10152d">
+<title>Equation Rush — Algebra Arcade</title>
+<style>
+:root{color-scheme:dark;--bg:#090f22;--panel:#141d36;--line:#314168;--muted:#aabad8;--white:#f4f7ff;--mint:#6dffd3;--purple:#ad9bff;--yellow:#ffe379;--pink:#ff8299;--shadow:0 12px 0 #080d1c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 4%,#293054 0,transparent 43%),var(--bg);color:var(--white);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}button:disabled{cursor:default} [hidden]{display:none!important} .shell{max-width:1050px;margin:auto;padding:28px 24px 44px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:13px}.logo{width:47px;height:47px;border-radius:12px;background:var(--mint);color:#102a34;display:grid;place-items:center;font-size:29px;font-weight:1000;box-shadow:0 4px 0 #268972;transform:rotate(-5deg)}.brand h1{font-size:clamp(22px,3vw,31px);letter-spacing:-1.4px;line-height:1;margin:0;text-transform:uppercase;font-weight:950}.brand p{font-size:13px;color:var(--muted);margin:5px 0 0;letter-spacing:1px;font-weight:700;text-transform:uppercase}.best{display:flex;align-items:center;gap:10px;background:#15203b;border:1px solid var(--line);padding:9px 14px;border-radius:13px;color:var(--yellow);font-weight:800}.best small{display:block;font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}.best span{font-size:20px;line-height:1.1}.stage{position:relative;isolation:isolate;overflow:hidden;border:2px solid #39476b;border-radius:25px;background:linear-gradient(140deg,#202b4d,#112039 55%,#181d3e);box-shadow:0 11px 0 #050a16,0 25px 70px #05091377;padding:32px;min-height:565px}.stage:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#a6befb08 1px,transparent 1px),linear-gradient(90deg,#a6befb08 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}.intro{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;min-height:492px}.intro h2{font-size:clamp(43px,6.7vw,80px);letter-spacing:-4px;line-height:.93;margin:9px 0 20px;font-weight:950}.accent{color:var(--mint);text-shadow:0 0 28px #6dffd342}.lead{color:#c9d4ed;font-size:18px;line-height:1.55;max-width:370px}.mini{color:var(--mint);font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.orbit{height:165px;position:relative;display:flex;align-items:center;justify-content:center;margin:5px 0 24px}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #6dffd34f;border-radius:50%;width:305px;height:120px;transform:rotate(-14deg)}.orbit:after{transform:rotate(16deg);border-color:#ad9bff50}.tile{position:relative;z-index:1;display:grid;place-items:center;background:#202c51;border:2px solid #6dffd3;border-radius:18px;width:138px;height:115px;transform:rotate(-8deg);box-shadow:0 8px 0 #132037,0 0 34px #6dffd327;font-size:53px;font-weight:950;color:var(--mint)}.spark{position:absolute;color:var(--yellow);font-weight:900;font-size:30px;z-index:2}.s1{top:9px;right:14%}.s2{bottom:6px;left:16%;color:var(--purple);font-size:24px}.s3{top:20px;left:22%;font-size:16px}.config{background:#0d162be0;border:1px solid #344369;border-radius:20px;padding:25px}.config h3{margin:0 0 21px;font-size:23px;letter-spacing:-.6px}fieldset{border:0;padding:0;margin:0 0 23px}legend{font-size:15px;color:var(--muted);font-weight:750;margin-bottom:10px}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.choice{background:#1b2743;border:2px solid #37496e;border-radius:12px;padding:13px 5px;text-align:center;font-weight:850;box-shadow:0 3px 0 #090f22}.choice small{display:block;color:var(--muted);font-size:11px;font-weight:650;margin-top:4px}.choice[aria-pressed=true]{background:#244438;color:var(--mint);border-color:var(--mint)}.choice:hover{border-color:var(--mint)}.desc{font-size:14px;color:#c4d2ea;min-height:42px;margin:-10px 0 20px}.primary{background:var(--mint);border:0;border-radius:13px;color:#0c2c2a;padding:15px 24px;font-weight:950;font-size:19px;box-shadow:0 5px 0 #338d76;transition:transform .12s;width:100%}.primary:hover{background:#a3ffe2;transform:translateY(-2px)}.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #338d76}.note{text-align:center;color:var(--muted);font-size:13px;margin:15px 0 0}.hud{display:grid;grid-template-columns:1.1fr 1fr 1.1fr 1fr;gap:12px;margin-bottom:20px}.stat{border:1px solid #3a4b70;background:#0b1429ad;border-radius:14px;padding:13px 18px}.stat small{display:block;font-size:13px;font-weight:750;color:var(--muted);margin-bottom:4px}.num{font-weight:950;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}.timer .num{color:var(--mint)}.streak .num{color:var(--yellow)}.timebar{height:8px;background:#0c1328;border-radius:20px;overflow:hidden;margin-bottom:24px}.timefill{height:100%;background:linear-gradient(90deg,#3dceac,var(--mint));transform-origin:left;transition:transform .1s linear;border-radius:20px}.question{text-align:center;min-height:205px;display:flex;flex-direction:column;justify-content:center}.question .mini{color:var(--muted);letter-spacing:1.4px}.equation{font-size:clamp(44px,7.4vw,82px);line-height:1.15;letter-spacing:-2px;font-weight:900;margin:18px 0 8px;text-shadow:0 0 28px #ad9bff40}.answers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:13px 0}.answer{position:relative;border:2px solid #54648c;background:#253358;min-height:100px;border-radius:15px;box-shadow:0 5px 0 #0c152e;color:white;font-size:35px;font-weight:900;transition:background .15s,transform .1s}.answer:hover:not(:disabled){border-color:var(--purple);background:#384777;transform:translateY(-2px)}.answer .key{position:absolute;top:8px;left:10px;width:24px;height:24px;display:grid;place-items:center;border-radius:6px;background:#101a35;color:#b4c6e6;font-size:13px;font-weight:700}.answer.correct{background:#215444;border-color:var(--mint);color:var(--mint)}.answer.wrong{background:#63314a;border-color:var(--pink);color:var(--pink)}.feedback{font-size:16px;min-height:50px;text-align:center;margin:15px 0 0;color:#c9d4eb;font-weight:650}.feedback.good{color:var(--mint)}.feedback.bad{color:var(--pink)}.gamefooter{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #3b486963;padding-top:15px;margin-top:12px}.gamefooter p{font-size:13px;color:var(--muted);margin:0}.secondary{background:#202e4a;border:1px solid #45587e;border-radius:10px;padding:9px 15px;font-weight:750;font-size:14px}.secondary:hover{border-color:var(--mint)}.results{text-align:center;padding:12px 0;max-width:600px;margin:auto}.results h2{font-size:clamp(36px,5vw,62px);letter-spacing:-2px;margin:14px 0 0}.results .big{font-size:clamp(60px,10vw,110px);font-weight:950;color:var(--mint);letter-spacing:-5px;line-height:1.1;margin:14px 0}.results .hud{grid-template-columns:repeat(3,1fr);margin:25px 0}.results .primary{width:auto;min-width:190px}.results .secondary{margin-left:8px;padding:15px 20px}.overlay{position:absolute;inset:0;background:#0b1225ed;z-index:5;display:grid;place-items:center;padding:25px;text-align:center}.overlay h2{font-size:48px;margin:0 0 12px}.overlay p{color:var(--muted)}.overlay .secondary{width:100%;margin-top:14px}.bottom{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-top:25px;color:var(--muted);font-size:13px}.bottom strong{color:var(--white)}.badge{border:1px solid #5b5b83;color:var(--purple);border-radius:8px;padding:6px 10px;font-weight:750}.danger .num{color:var(--pink)}.danger+.timebar .timefill{background:var(--pink)}
+@media(max-width:720px){.shell{padding:18px 13px 28px}.stage{padding:21px;min-height:0}.intro{display:block;min-height:0}.intro h2{font-size:52px;letter-spacing:-2px}.lead{font-size:16px;margin:10px 0}.orbit{height:115px;margin:8px 0 18px}.orbit:before,.orbit:after{width:230px;height:85px}.tile{width:100px;height:80px;font-size:38px}.config{padding:18px}.hud{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:11px 13px}.num{font-size:26px}.answers{grid-template-columns:repeat(2,1fr)}.answer{min-height:76px;font-size:29px}.question{min-height:150px}.bottom{align-items:flex-start}.gamefooter{flex-wrap:wrap}.best{padding:8px}.best small{font-size:10px}.logo{width:38px;height:38px}.brand p{font-size:11px}.results .stat{padding:10px 6px}.results .secondary{margin:15px 0 0;width:100%}.results .primary{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* End-of-round question report; gameplay styles are unchanged. */
+.round-log{text-align:left;margin-top:30px;padding-top:25px;border-top:1px solid var(--line)}
+.round-log h3{font-size:24px;letter-spacing:-.5px;margin:0 0 5px}
+.round-log .log-caption{font-size:14px;color:var(--muted);margin:0 0 20px;line-height:1.5}
+.log-group{margin-top:22px}
+.log-group h4{font-size:17px;margin:0 0 10px;font-weight:850;display:flex;align-items:center;gap:8px}
+.log-group.correct-log h4{color:var(--mint)}
+.log-group.incorrect-log h4{color:var(--pink)}
+.log-group.unanswered-log h4{color:var(--yellow)}
+.log-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#0d162bc4}
+.log-table{width:100%;border-collapse:collapse;font-size:14px;min-width:365px;font-variant-numeric:tabular-nums}
+.log-table th,.log-table td{padding:11px 9px;text-align:left;border-bottom:1px solid #31416880}
+.log-table th{color:var(--muted);font-size:12px;font-weight:750;background:#1b2743}
+.log-table tr:last-child td{border-bottom:0}.log-table td:first-child{color:var(--muted)}
+.log-table td:nth-child(2){white-space:nowrap;font-weight:750;color:var(--white)}
+.log-table td:nth-child(n+3),.log-table th:nth-child(n+3){text-align:right}
+.log-empty{font-size:14px;color:var(--muted);margin:0;padding:12px;border:1px solid var(--line);border-radius:12px}
+@media(max-width:420px){.log-table th,.log-table td{padding:9px 7px}}
+/* Player details on the setup and report screens only. */
+.player-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}
+.player-field{min-width:0;display:flex;flex-direction:column;gap:7px}
+.player-field label{font-size:15px;color:var(--muted);font-weight:750}
+.player-field input{min-width:0;width:100%;background:#1b2743;border:2px solid #37496e;border-radius:12px;padding:10px 11px;color:var(--white);font:inherit;font-size:16px;min-height:44px}
+.player-field input::placeholder{color:var(--muted)}
+.player-field input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.report-player{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0d162bc4;color:var(--muted);font-size:14px}
+.report-player strong{color:var(--white);overflow-wrap:anywhere}
+@media(max-width:420px){.player-fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><div class="logo" aria-hidden="true">×</div><div><h1>Equation Rush</h1><p>Algebra arcade</p></div></div><div class="best"><span aria-hidden="true">★</span><div><small>Personal best</small><span id="best">0</span></div></div></header>
+<main class="stage">
+<section id="menu" class="intro">
+<div><div class="mini">One-step algebra</div><h2>Find x.<br><span class="accent">Beat the<br>clock.</span></h2><p class="lead">Solve equations, build your streak, and race to a new high score!</p><div class="orbit" aria-hidden="true"><span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span><div class="tile">x = ?</div></div></div>
+<div class="config"><h3>Start a round</h3><div class="player-fields"><div class="player-field"><label for="playerName">Name</label><input id="playerName" type="text" placeholder="Your name" maxlength="80" autocomplete="off" required></div><div class="player-field"><label for="playerDate">Date</label><input id="playerDate" type="date" required></div></div><fieldset><legend>Choose your difficulty</legend><div class="levels" id="levels"><button class="choice" data-level="easy" aria-pressed="true">Easy<small>Level 1</small></button><button class="choice" data-level="medium" aria-pressed="false">Medium<small>Level 2</small></button><button class="choice" data-level="hard" aria-pressed="false">Hard<small>Level 3</small></button></div></fieldset><p class="desc" id="desc">Positive whole numbers. Addition and subtraction.</p><fieldset><legend>Round length</legend><div class="levels" id="durations"><button class="choice" data-time="30" aria-pressed="false">30 sec</button><button class="choice" data-time="60" aria-pressed="true">60 sec</button><button class="choice" data-time="90" aria-pressed="false">90 sec</button></div></fieldset><button id="start" class="primary">▶ &nbsp; Play now</button><p class="note">10 points per correct answer • Streak bonuses</p></div>
+</section>
+<section id="game" hidden>
+<div class="hud" id="hud"><div class="stat timer" id="timeStat"><small>Time left</small><div class="num" id="time">60s</div></div><div class="stat"><small>Score</small><div class="num" id="score">0</div></div><div class="stat streak"><small>Streak</small><div class="num" id="streak">0</div></div><div class="stat"><small>Correct</small><div class="num" id="correct">0</div></div></div>
+<div class="timebar"><div class="timefill" id="fill"></div></div>
+<div class="question"><div class="mini">Solve for x</div><div class="equation" id="equation" aria-live="polite"></div></div>
+<div class="answers" id="answers"></div>
+<div id="feedback" class="feedback" role="status">Pick the value of x.</div>
+<div class="gamefooter"><p>Keyboard: press 1–4 to answer.</p><div><button class="secondary" id="pause">Pause</button> <button class="secondary" id="end">End round</button></div></div>
+</section>
+<section id="results" class="results" hidden><div class="mini" id="resultTag">Round complete</div><h2 id="resultTitle">Nice work!</h2><div class="big" id="finalScore">0</div><div class="mini">Final score</div><div class="hud"><div class="stat"><small>Correct</small><div class="num" id="finalCorrect"></div></div><div class="stat"><small>Accuracy</small><div class="num" id="finalAccuracy"></div></div><div class="stat"><small>Best streak</small><div class="num" id="finalStreak"></div></div></div><p id="resultText"></p><button class="primary" id="replay">▶ &nbsp; Play again</button><button class="secondary" id="settings">Change settings</button><div class="round-log" id="roundLog" aria-label="Question report"><h3>Question report</h3><div class="report-player"><span>Name: <strong id="reportName"></strong></span><span>Date: <strong id="reportDate"></strong></span></div><p class="log-caption">Review each question from this round. Time excludes pauses and answer feedback.</p><div id="logGroups"></div></div></section>
+<div id="paused" class="overlay" hidden><div><h2>Paused</h2><p>Take a breather. Your timer is stopped.</p><button class="primary" id="resume">Resume round</button><button class="secondary" id="quit">End round</button></div></div>
+</main><footer class="bottom"><span><strong>Tip:</strong> Use the opposite operation to isolate x.</span><span class="badge">Grades 6–8</span></footer></div>
+<script>
+const $=id=>document.getElementById(id);
+const rand=(min,max)=>min+Math.floor(Math.random()*(max-min+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=rand(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=n=>String(n).replace(/-/g,'−');
+const descriptions={easy:'Positive whole numbers. Addition and subtraction.',medium:'All four operations with whole-number solutions.',hard:'All four operations, including negative numbers.'};
+let level='easy',duration=60,active=false,paused=false,locked=false,score=0,streak=0,correct=0,attempts=0,maxStreak=0,remaining=0,lastTick=0,timer=null,advance=null,question=null,best=0,lastEquation='';
+let questionLog=[],questionStarted=0,pausedAt=0;
+let roundPlayerName='',roundPlayerDate='';
+const today=new Date();
+$('playerDate').value=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+$('playerName').addEventListener('input',()=>{$('playerName').setCustomValidity('')});
+function startFromMenu(){
+ const name=$('playerName'),date=$('playerDate');
+ name.setCustomValidity(name.value.trim()?'':'Please enter your name.');
+ if(!name.reportValidity()||!date.reportValidity())return;
+ roundPlayerName=name.value.trim();roundPlayerDate=date.value;
+ start();
+}
+try{best=Number(localStorage.getItem('equation-rush-best'))||0}catch{}
+$('best').textContent=best;
+function makeQuestion(lvl){
+ const hard=lvl==='hard', easy=lvl==='easy';
+ let x=hard?rand(-20,20):rand(1,easy?20:30);
+ let op=rand(0,easy?1:3), n=hard?rand(-12,12):rand(2,easy?15:12);
+ if(n===0)n=2;
+ let equation,explanation;
+ if(op===0){equation='x '+(n<0?'− '+fmt(-n):'+ '+fmt(n))+' = '+fmt(x+n);explanation=(n<0?'Add '+fmt(-n):'Subtract '+fmt(n))+' from both sides.'}
+ if(op===1){if(easy)n=Math.min(n,x);equation='x '+(n<0?'+ '+fmt(-n):'− '+fmt(n))+' = '+fmt(x-n);explanation=(n<0?'Subtract '+fmt(-n):'Add '+fmt(n))+' on both sides.'}
+ if(op===2){if(n===1||n===-1)n=n*2;equation=fmt(n)+'x = '+fmt(x*n);explanation='Divide both sides by '+fmt(n)+'.'}
+ if(op===3){if(n===1||n===-1)n=n*2;equation='x ÷ '+(n<0?'('+fmt(n)+')':fmt(n))+' = '+fmt(x);explanation='Multiply both sides by '+fmt(n)+'.';x=x*n;}
+ const options=new Set([x]);
+ for(const v of shuffle([x-1,x+1,x-2,x+2,x-3,x+3,x-5,x+5,-x,x+n,x-n])){if(options.size===4)break;if(v!==x&&(hard||v>=0))options.add(v)}
+ while(options.size<4)options.add(x+rand(1,15));
+ return {equation,answer:x,options:shuffle([...options]),explanation};
+}
+function showScreen(screen){for(const s of ['menu','game','results'])$(s).hidden=s!==screen}
+function select(group,btn){for(const b of $(group).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===btn))}
+$('levels').addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;level=btn.dataset.level;select('levels',btn);$('desc').textContent=descriptions[level]});
+$('durations').addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;duration=Number(btn.dataset.time);select('durations',btn)});
+function updateHUD(){ $('score').textContent=score;$('streak').textContent=streak?streak+' 🔥':'0';$('correct').textContent=correct;$('time').textContent=Math.ceil(remaining/1000)+'s';$('fill').style.transform='scaleX('+Math.max(0,remaining/(duration*1000))+')';$('timeStat').classList.toggle('danger',remaining<=10000);$('fill').style.background=remaining<=10000?'var(--pink)':''}
+function nextQuestion(){if(!active||paused)return;locked=false;do{question=makeQuestion(level)}while(question.equation===lastEquation);lastEquation=question.equation;$('equation').textContent=question.equation;$('answers').replaceChildren();question.options.forEach((n,i)=>{const b=document.createElement('button');b.className='answer';b.setAttribute('aria-label','Answer '+(i+1)+': '+n);const key=document.createElement('span');key.className='key';key.textContent=i+1;key.setAttribute('aria-hidden','true');b.append(key,document.createTextNode(fmt(n)));b.onclick=()=>answer(i);$('answers').append(b)});$('feedback').className='feedback';$('feedback').textContent='Pick the value of x.';questionStarted=performance.now()}
+function tick(){if(!active||paused)return;let now=performance.now(),deadline=lastTick+remaining;remaining=Math.max(0,remaining-(now-lastTick));lastTick=now;updateHUD();if(remaining<=0)finish(deadline)}
+function start(){clearInterval(timer);clearTimeout(advance);active=true;paused=false;locked=false;score=streak=correct=attempts=maxStreak=0;questionLog=[];questionStarted=0;pausedAt=0;remaining=duration*1000;lastEquation='';$('paused').hidden=true;showScreen('game');updateHUD();nextQuestion();lastTick=performance.now();timer=setInterval(tick,100)}
+function answer(i){if(!active||paused||locked)return;tick();if(!active)return;locked=true;attempts++;const value=question.options[i],win=value===question.answer;logQuestion(value,win?'correct':'incorrect',lastTick);const buttons=[...$('answers').children];buttons.forEach((b,j)=>{b.disabled=true;if(question.options[j]===question.answer)b.classList.add('correct');else if(j===i)b.classList.add('wrong')});
+ if(win){correct++;streak++;maxStreak=Math.max(maxStreak,streak);let bonus=streak>=5?10:streak>=3?5:0;score+=10+bonus;$('feedback').className='feedback good';$('feedback').textContent='Correct! +'+(10+bonus)+' points'+(bonus?' • Streak bonus!':'');}
+ else {streak=0;$('feedback').className='feedback bad';$('feedback').textContent='x = '+fmt(question.answer)+'. '+question.explanation;}
+ updateHUD();advance=setTimeout(nextQuestion,win?420:2200)}
+function pause(){if(!active||paused)return;tick();if(!active)return;paused=true;pausedAt=lastTick;clearTimeout(advance);$('paused').hidden=false;$('resume').focus()}
+function resume(){if(!active||!paused)return;paused=false;lastTick=performance.now();if(!locked)questionStarted+=lastTick-pausedAt;$('paused').hidden=true;if(locked)nextQuestion();$('pause').focus()}
+function logQuestion(selected,status,endTime){
+ questionLog.push({number:questionLog.length+1,equation:question.equation,selected,answer:question.answer,status,seconds:Math.max(0,endTime-questionStarted)/1000});
+}
+function renderQuestionLog(){
+ const groups=$('logGroups');groups.replaceChildren();$('reportName').textContent=roundPlayerName;$('reportDate').textContent=roundPlayerDate;
+ const definitions=[['correct','Correct answers','✓'],['incorrect','Incorrect answers','✕'],['unanswered','Unanswered','○']];
+ for(const [status,label,symbol] of definitions){
+  const entries=questionLog.filter(q=>q.status===status);
+  if(status==='unanswered'&&!entries.length)continue;
+  const section=document.createElement('section');section.className='log-group '+status+'-log';
+  const heading=document.createElement('h4');heading.textContent=symbol+' '+label+' ('+entries.length+')';section.append(heading);
+  if(!entries.length){const empty=document.createElement('p');empty.className='log-empty';empty.textContent='No '+label.toLowerCase()+' this round.';section.append(empty);}
+  else{
+   const wrap=document.createElement('div');wrap.className='log-table-wrap';wrap.tabIndex=0;wrap.setAttribute('aria-label',label+' table');
+   const table=document.createElement('table');table.className='log-table';table.setAttribute('aria-label',label);
+   const head=document.createElement('thead'),headerRow=document.createElement('tr');
+   for(const label of ['#','Equation','Selected','Correct answer','Time (s)']){const th=document.createElement('th');th.scope='col';th.textContent=label;headerRow.append(th);}
+   head.append(headerRow);table.append(head);
+   const body=document.createElement('tbody');
+   for(const q of entries){
+    const row=document.createElement('tr');
+    for(const value of [q.number,q.equation,q.selected===null?'—':fmt(q.selected),fmt(q.answer),q.seconds.toFixed(1)]){const cell=document.createElement('td');cell.textContent=String(value);row.append(cell);}
+    body.append(row);
+   }
+   table.append(body);wrap.append(table);section.append(wrap);
+  }
+  groups.append(section);
+ }
+}
+function finish(expirationTime){if(!active)return;if(question&&!locked)logQuestion(null,'unanswered',paused?pausedAt:Math.min(performance.now(),lastTick+remaining,typeof expirationTime==='number'?expirationTime:Infinity));active=false;paused=false;clearInterval(timer);clearTimeout(advance);$('paused').hidden=true;const record=score>best;if(record){best=score;try{localStorage.setItem('equation-rush-best',String(best))}catch{}$('best').textContent=best}
+ $('resultTag').textContent=record?'★ New personal best!':'Round complete';$('resultTitle').textContent=correct===0?'Keep practicing!':record?'New high score!':'Nice work!';$('finalScore').textContent=score;$('finalCorrect').textContent=correct+' / '+attempts;$('finalAccuracy').textContent=attempts?Math.round(correct/attempts*100)+'%':'—';$('finalStreak').textContent=maxStreak;$('resultText').textContent=correct===0?'Try another round to find your rhythm.':'Can you beat your score next round?';renderQuestionLog();showScreen('results');$('replay').focus()}
+$('start').onclick=startFromMenu;$('replay').onclick=start;$('settings').onclick=()=>{showScreen('menu');$('start').focus()};$('pause').onclick=pause;$('resume').onclick=resume;$('end').onclick=finish;$('quit').onclick=finish;
+document.addEventListener('keydown',e=>{if(!active||e.repeat)return;if(e.key==='Escape'){e.preventDefault();paused?resume():pause()}else if(!paused&&/^[1-4]$/.test(e.key)){e.preventDefault();answer(Number(e.key)-1)}});
+</script>
+</body>
+</html>
